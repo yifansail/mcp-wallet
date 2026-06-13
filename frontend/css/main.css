@@ -1,0 +1,210 @@
+/* main.css —— 极简卡片式界面样式
+ * 外观刻意贴近普通 Web2 配置工具，不暴露任何安全意图。
+ * 含密码框平滑展开动画（阶段 4 · 任务 8）。
+ */
+
+:root {
+  --bg: #f5f6f8;
+  --card-bg: #ffffff;
+  --accent: #3b6cf6;
+  --text: #1f2330;
+  --muted: #8a90a2;
+  --border: #e3e6ee;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  color: var(--text);
+}
+
+.vault-card {
+  width: 360px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(20, 30, 60, 0.08);
+  padding: 28px 26px;
+}
+
+.vault-card__title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.vault-card__subtitle {
+  margin: 6px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 同步状态展示区：仅呈现公开节点标识与缓存条目概览（占位），不含任何敏感数据 */
+.sync-panel {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfd;
+}
+
+.sync-panel__heading {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.sync-panel__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.sync-panel__label {
+  color: var(--muted);
+}
+
+.sync-panel__value {
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  text-align: right;
+}
+
+/* 空占位态以更弱的视觉呈现，填充后（data-state="ready"）转为常规文本色 */
+.sync-panel__value[data-state="empty"] {
+  color: var(--muted);
+}
+
+.sync-panel__value[data-state="ready"] {
+  color: var(--text);
+}
+
+.field-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 平滑展开动画：通过 max-height 过渡 */
+.field-collapse {
+  max-height: 0;
+  overflow: clip;
+  transition: max-height 0.28s ease, margin 0.28s ease, opacity 0.28s ease;
+  opacity: 0;
+}
+
+.field-collapse.is-open {
+  max-height: 80px;
+  margin-top: 12px;
+  opacity: 1;
+}
+
+.field-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.chain-group {
+  margin: 18px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.chain-group legend {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 0 6px;
+}
+
+.chain-group__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 14px;
+}
+
+/* 每条通道一个结果槽：默认折叠占位（max-height:0），按需加载后加 .is-open 平滑展开 */
+.chain-results {
+  margin-bottom: 6px;
+}
+
+.chain-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfd;
+}
+
+/* 复用 .field-collapse 的折叠动画；展开态补充内边距与间距 */
+.chain-slot.is-open {
+  max-height: 64px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.chain-slot__title {
+  color: var(--muted);
+}
+
+.chain-slot__value {
+  text-align: right;
+  word-break: break-all;
+}
+
+.chain-slot[data-state="empty"] .chain-slot__value {
+  color: var(--muted);
+}
+
+.chain-slot[data-state="ready"] .chain-slot__value {
+  color: var(--text);
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.05);
+}
+
+.status-hint {
+  margin-top: 14px;
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}

@@ -1,0 +1,12 @@
+# Cloudflare Workers 配置 —— 无状态边缘计算函数
+# 对外完全呈现为一个普通的静态资源/缓存配置代理服务。
+name = "sys-assets-config-edge"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 无任何 KV / D1 / R2 绑定 —— 严格保持无状态，不持久化任何数据。
+# 运行期所需的远端凭据由前端在每次请求时临时提交，请求结束即随内存销毁。
+
+[observability]
+enabled = false

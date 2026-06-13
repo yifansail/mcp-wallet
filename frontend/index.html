@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>资源缓存配置中心</title>
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <!-- 极简卡片式界面：外观与普通 Web2 资源缓存配置工具一致，不暴露任何安全意图 -->
+    <main class="vault-card" aria-label="资源缓存配置面板">
+      <header class="vault-card__header">
+        <h1 class="vault-card__title">资源缓存配置</h1>
+        <p class="vault-card__subtitle">本地静态资源与同步偏好设置</p>
+      </header>
+
+      <section class="vault-card__body">
+        <!-- 同步状态展示区：仅呈现公开节点标识（publicNodeId）与缓存条目概览，绝不展示任何敏感数据。
+             默认显示为未连接的占位态，等待阶段 4 · 任务 9 按需填充。 -->
+        <section class="sync-panel" id="sync-panel" aria-label="同步状态概览">
+          <h2 class="sync-panel__heading">同步状态</h2>
+
+          <div class="sync-panel__row">
+            <span class="sync-panel__label">节点标识</span>
+            <span
+              class="sync-panel__value"
+              id="public-node-id"
+              data-state="empty"
+              >未连接</span
+            >
+          </div>
+
+          <div class="sync-panel__row">
+            <span class="sync-panel__label">缓存条目</span>
+            <span class="sync-panel__value" id="entry-summary" data-state="empty"
+              >—</span
+            >
+          </div>
+        </section>
+
+        <!-- 附加密码访问：默认不勾选，勾选后通过 .is-open 类以平滑动画展开输入框。
+             交互绑定将在 app.js（任务 9）完成；此处保证结构与样式可被类切换正确驱动。 -->
+        <label class="field-toggle">
+          <input type="checkbox" id="enable-access-port" />
+          <span>启用附加密码访问</span>
+        </label>
+
+        <div class="field-collapse" id="access-port-slot">
+          <input
+            type="password"
+            id="access-port"
+            class="field-input"
+            placeholder="附加密码"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- 多链同步通道勾选区：默认不勾选，勾选后才由 app.js（任务 9）发起按需加载。 -->
+        <fieldset class="chain-group">
+          <legend>同步通道</legend>
+          <label class="chain-group__option">
+            <input type="checkbox" name="chain" value="secp256k1" />
+            <span>通道 A</span>
+          </label>
+          <label class="chain-group__option">
+            <input type="checkbox" name="chain" value="ed25519" />
+            <span>通道 B</span>
+          </label>
+        </fieldset>
+
+        <!-- 每条通道一个结果槽：默认空（折叠占位），等待任务 9 按需加载后展开填充。 -->
+        <div class="chain-results" id="chain-results">
+          <div
+            class="chain-slot field-collapse"
+            id="chain-slot-secp256k1"
+            data-chain="secp256k1"
+            data-state="empty"
+          >
+            <span class="chain-slot__title">通道 A</span>
+            <span class="chain-slot__value">暂无缓存条目</span>
+          </div>
+
+          <div
+            class="chain-slot field-collapse"
+            id="chain-slot-ed25519"
+            data-chain="ed25519"
+            data-state="empty"
+          >
+            <span class="chain-slot__title">通道 B</span>
+            <span class="chain-slot__value">暂无缓存条目</span>
+          </div>
+        </div>
+
+        <button type="button" id="primary-action" class="primary-btn">
+          连接并同步
+        </button>
+
+        <p id="status-hint" class="status-hint" role="status"></p>
+      </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
